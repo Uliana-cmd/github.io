@@ -1,0 +1,413 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: white;
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Шапка */
+.header {
+    background: linear-gradient(135deg, #8D9758 0%, #F1E8C7 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.search-container h1 {
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 2.5em;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#searchInput {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: #8D9758;
+}
+
+#searchBtn {
+    padding: 15px 30px;
+    background: white;
+    color: #8D9758;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+#searchBtn:hover {
+    background: #454135;
+}
+
+.search-type {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.search-type label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Основной контент */
+.main-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+}
+
+/* Боковая панель */
+.sidebar {
+    background: linear-gradient(62deg, #454135 0%, #F1E8C7 100%);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.filter-section h3,
+.random-generator h3 {
+    margin-bottom: 15px;
+    color: #454135;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #454135;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#applyFilters {
+    width: 100%;
+    padding: 12px;
+    background: #8D9758;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+#applyFilters:hover {
+    background: #454135;
+}
+
+.random-generator {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.random-generator p {
+    margin-bottom: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+#randomRecipeBtn {
+    width: 100%;
+    padding: 12px;
+    background: #8D9758;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#randomRecipeBtn:hover {
+    background: #454135;
+}
+
+.status-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.status {
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.status.healthy {
+    background: #c6f6d5;
+    color: #8D9758;
+}
+
+.status.demo {
+    background: #fed7d7;
+    color: #454135;
+}
+
+.status.checking {
+    background: #feebcb;
+    color: #454135;
+}
+
+/* Лента рецептов */
+.recipe-feed {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.feed-container {
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.carousel {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.recipe-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s ease-in-out;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    
+    /* СКРОЛЛ ДЛЯ ДЛИННЫХ РЕЦЕПТОВ */
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #8D9758 #f1f1f1;
+}
+
+/* Стили для полосы прокрутки в Webkit-браузерах */
+.recipe-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.recipe-card::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.recipe-card::-webkit-scrollbar-thumb {
+    background: #8D9758;
+    border-radius: 4px;
+}
+
+.recipe-card::-webkit-scrollbar-thumb:hover {
+    background: #454135;
+}
+
+.recipe-card.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.recipe-card.previous {
+    transform: translateX(-100%);
+}
+
+.recipe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.recipe-title {
+    font-size: 1.8em;
+    color: #454135;
+    margin-bottom: 10px;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.meta-item {
+    background: #b18f6f;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.ingredients-list {
+    margin-bottom: 20px;
+}
+
+.ingredients-list h4,
+.instructions h4 {
+    margin-bottom: 10px;
+    color: #4a5568;
+}
+
+.ingredients-list ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.ingredients-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.instructions {
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 0 20px;
+}
+
+.carousel-btn {
+    padding: 10px 20px;
+    background: #8D9758;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+    background: #8D9758;
+}
+
+.carousel-btn:disabled {
+    background: #8D9758;
+    cursor: not-allowed;
+}
+
+.counter {
+    font-weight: bold;
+    color: #8D9758;
+}
+
+.empty-state,
+.loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #2AA5A0;
+    background-image: linear-gradient(90deg, #666666 0%, #C2BDBD 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    color: #666666;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Спиннер загрузки */
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-type {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .carousel-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .recipe-card {
+        padding: 15px;
+    }
+    
+    .recipe-title {
+        font-size: 1.5em;
+    }
+}

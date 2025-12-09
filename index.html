@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Helper - AI помощник для кухни</title>
+    <link rel="stylesheet" href="styleatya.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с поиском -->
+        <header class="header">
+            <div class="search-container">
+                <h1> Kitchen Helper</h1>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Введите ингредиенты (через запятую) или название блюда...">
+                    <button id="searchBtn">Найти рецепты</button>
+                </div>
+                <div class="search-type">
+                    <label>
+                        <input type="radio" name="searchType" value="ingredients" checked>
+                        Поиск по ингредиентам
+                    </label>
+                    <label>
+                        <input type="radio" name="searchType" value="title">
+                        Поиск по названию
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая панель с фильтрами -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3> Фильтры</h3>
+                    
+                    <div class="filter-group">
+                        <label>Сложность:</label>
+                        <select id="difficultyFilter">
+                            <option value="">Любая</option>
+                            <option value="легко">Легко</option>
+                            <option value="средне">Средне</option>
+                            <option value="сложно">Сложно</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Время приготовления:</label>
+                        <select id="timeFilter">
+                            <option value="">Любое</option>
+                            <option value="15">До 15 мин</option>
+                            <option value="30">До 30 мин</option>
+                            <option value="60">До 60 мин</option>
+                            <option value="120">Более 60 мин</option>
+                        </select>
+                    </div>
+
+                    <button id="applyFilters">Применить фильтры</button>
+                </div>
+
+                <!-- Генератор случайных блюд -->
+                <div class="random-generator">
+                    <h3>🎲 Случайный рецепт</h3>
+                    <p>Не можете определиться? Попробуйте случайный рецепт!</p>
+                    <button id="randomRecipeBtn">Сгенерировать</button>
+                </div>
+
+                <!-- Статус подключения -->
+                <div class="status-section">
+                    <div id="apiStatus" class="status">Проверка подключения...</div>
+                </div>
+            </aside>
+
+            <!-- Основная лента с рецептами -->
+            <main class="recipe-feed">
+                <div class="feed-container">
+                    <div id="recipeCarousel" class="carousel">
+                        <!-- Рецепты будут добавляться здесь динамически -->
+                    </div>
+                    
+                    <div class="carousel-controls">
+                        <button id="prevBtn" class="carousel-btn">← Назад</button>
+                        <span id="carouselCounter" class="counter">0/0</span>
+                        <button id="nextBtn" class="carousel-btn">Вперед →</button>
+                    </div>
+
+                    <div id="emptyState" class="empty-state">
+                        <h3> Добро пожаловать в Kitchen Helper!</h3>
+                        <p>Начните поиск рецептов по ингредиентам или названию блюда.</p>
+                        <p>Используется искусственный интеллект GIGACHAT для создания рецептов!</p>
+                    </div>
+
+                    <div id="loadingState" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>ИИ ищет лучшие рецепты для вас...</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
